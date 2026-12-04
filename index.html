@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sampling plan calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 1.5em auto; padding: 0 1em; color: #222; }
+  nav button { padding: .5em 1em; border: 1px solid #888; background: #eee; cursor: pointer; }
+  nav button.on { background: #1f5fa8; color: #fff; }
+  form { margin: 1em 0; display: flex; flex-wrap: wrap; gap: .8em; align-items: end; }
+  label { display: flex; flex-direction: column; font-size: .85em; }
+  input, select { padding: .3em; width: 9em; }
+  table { border-collapse: collapse; margin: .8em 0; }
+  td, th { border: 1px solid #bbb; padding: .25em .7em; text-align: right; }
+  .err { color: #a00; }
+  .note { margin-top: 2em; font-size: .85em; border-top: 1px solid #ccc; padding-top: .6em; }
+  .scroll { max-height: 18em; overflow: auto; display: inline-block; }
+</style>
+</head>
+<body>
+<h1>Sampling plan calculator</h1>
+<nav id="tabs">
+  <button data-tab="c0" class="on">c=0 sample size</button>
+  <button data-tab="design">Design a plan</button>
+  <button data-tab="oc">OC curve</button>
+  <button data-tab="points">Plan points</button>
+</nav>
+<form id="form">
+  <label data-for="c0">p (fraction defective)<input name="p" value="0.05"></label>
+  <label data-for="c0">Confidence<input name="confidence" value="0.95"></label>
+  <label data-for="design">p1 (good quality)<input name="p1" value="0.01"></label>
+  <label data-for="design">p2 (poor quality)<input name="p2" value="0.05"></label>
+  <label data-for="design points">alpha<input name="alpha" value="0.05"></label>
+  <label data-for="design points">beta<input name="beta" value="0.10"></label>
+  <label data-for="oc points">n (sample size)<input name="n" value="50"></label>
+  <label data-for="oc points">c (accept number)<input name="c" value="1"></label>
+  <label data-for="oc">Steps<input name="steps" value="50"></label>
+  <label data-for="c0 design oc points">Model
+    <select name="model">
+      <option value="binomial">binomial</option>
+      <option value="poisson">poisson</option>
+      <option value="hypergeometric">hypergeometric</option>
+    </select>
+  </label>
+  <label data-for="c0 design oc points">Lot size (optional)<input name="lot" value=""></label>
+  <button type="submit">Calculate</button>
+</form>
+<div id="out"></div>
+<p class="note">Calculated from probability models. Not a copy of any standard table.</p>
+<script src="src/sampling.js"></script>
+<script src="src/svg.js"></script>
+<script src="src/page.js"></script>
+</body>
+</html>
